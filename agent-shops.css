@@ -197,3 +197,47 @@ body.su-public{padding-top:0}.su-page .su-settings-grid .key-row{gap:12px}.su-pa
 
 /* Current-agent stock corrections stay visible and require customer review. */
 .su-stock-warning{padding:13px 14px;margin:0 0 14px;border:1px solid color-mix(in srgb,var(--orange,#df9c36) 60%,var(--line));background:color-mix(in srgb,var(--orange,#df9c36) 9%,var(--panel));border-radius:11px;font-size:12px;line-height:1.6;overflow-wrap:anywhere}.su-stock-warning strong{color:var(--text)}.su-stock-warning p{margin:5px 0 10px;color:var(--muted)}.su-checkout-unavailable{max-width:560px;padding:24px;margin:20px auto}.su-checkout-unavailable h1{font-size:21px;margin-bottom:10px}.su-checkout-unavailable p{color:var(--muted);line-height:1.6;margin-bottom:18px}.su-checkout-unavailable .btn{margin:0 8px 8px 0}
+
+/* Release audit 18 Nov 2026 (customer shop): close motion and one page-entry cue (U4), "My requests" receipts (O4),
+   load/offline notices (P2, B-08) and per-item corrections with hidden counts (B-07). Reuses the shop's own tokens. */
+@keyframes su-layer-out{to{opacity:0}}
+@keyframes su-dialog-out{to{opacity:0;transform:translateY(8px) scale(.98)}}
+@keyframes su-basket-out{to{transform:translateX(100%);opacity:.4}}
+@keyframes su-support-out{to{opacity:0;transform:translateY(16px) scale(.97)}}
+#modal-root .modal-overlay.su-closing{animation:su-layer-out .2s ease-in both;pointer-events:none}
+#modal-root .su-closing .modal{animation:su-dialog-out .18s ease-in both}
+#modal-root .su-closing .modal.su-basket-drawer{animation:su-basket-out .26s cubic-bezier(.4,0,.8,.4) both}
+#modal-root .su-closing .modal.su-support-dialog{animation:su-support-out .2s ease-in both}
+#su-store-main.su-route-enter>*{animation:su-enter .22s ease both}
+a.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.su-my-requests .panel-body{padding:6px 20px}
+.su-my-request{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;color:var(--text);text-decoration:none}
+.su-my-request .grow{flex:1;min-width:0}.su-my-request .grow strong{overflow-wrap:anywhere}
+.su-my-request:hover strong,.su-my-request:focus-visible strong{color:var(--purple)}
+.su-my-request>.icon{flex:none;color:var(--muted);width:16px;height:16px}
+.su-receipt-lines{text-align:left;margin:16px 0 0;border-top:1px solid var(--line);padding-top:12px}
+.su-receipt-lines article{padding:10px 0}
+.su-load-error .icon{width:28px;height:28px;color:var(--muted)}
+.su-issue{display:block;margin:4px 0}.su-issue-actions{display:inline-flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.su-offline{margin:0 0 14px}
+@media(max-width:700px){.su-my-requests .panel-body{padding:4px 14px}.su-my-request{flex-wrap:wrap;row-gap:6px}.su-my-request .grow{flex-basis:100%}.su-my-request>.icon{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){#modal-root .modal-overlay.su-closing,#modal-root .su-closing .modal,#su-store-main.su-route-enter>*{animation:none}}
+/* My shop access mode (P1) */
+#su-shop-code-box[hidden],#su-shop-pin-field[hidden]{display:none!important}
+#su-shop-code-box{margin:4px 0 12px}
+.su-code-state{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;margin:0 0 10px;border:1px solid var(--line);border-radius:10px;font-size:13px}
+.su-code-state>span{display:inline-flex;align-items:center;gap:8px;color:var(--muted)}.su-code-state .icon{width:16px;height:16px}
+.su-mode-effect:empty{display:none}
+#su-shop-pin-help{display:block;margin-top:6px}
+.su-amount-cancelled{color:var(--muted);text-decoration:line-through}
+.su-success-mark.su-mark-ended{background:color-mix(in srgb,var(--orange,#df9c36) 14%,transparent);color:var(--orange,#df9c36)}
+.su-receipt-history{display:block;margin-top:6px;color:var(--muted)}
+@media(max-width:360px){.su-store-header{padding:12px}.su-store-brand{font-size:15px;line-height:1.25}.su-store-header>div{gap:6px}}
+/* B-11 / U3: touch targets of the customer shop reach 44 px on touch screens (desktop sizes unchanged) */
+@media(pointer:coarse){.su-customer-shell .su-stepper .icon-btn,.su-customer-shell .su-basket-item-controls .icon-btn,.su-customer-shell .su-store-header .icon-btn,.su-customer-shell #modal-root .modal-head .icon-btn{min-width:44px;min-height:44px}.su-customer-shell .su-stepper input{min-height:44px}.su-customer-shell .su-issue-actions .btn{min-height:44px}.su-customer-shell .su-age-confirm{min-height:44px}}
+@media(pointer:coarse){.su-customer-shell .su-add-to-cart,.su-customer-shell .su-store-basket .btn,.su-customer-shell .su-basket-keep,.su-customer-shell .ps-language select{min-height:44px}.su-customer-shell .su-stepper input{min-width:40px}}
+
+/* Keep storefront feedback clear of the fixed basket and support controls on small screens. */
+@media (max-width: 700px){
+  .su-customer-shell #toast { top: calc(12px + env(safe-area-inset-top, 0px)); bottom: auto; pointer-events: none; }
+}

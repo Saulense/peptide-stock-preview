@@ -826,6 +826,7 @@ input:is([type="date"],[type="datetime-local"])::-webkit-calendar-picker-indicat
 /* Centered sign-in and interactive water grid. */
 .login-scene{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:calc(100svh - var(--preview-bar-height));padding:40px 24px;gap:0;background:radial-gradient(ellipse at 12% 18%,#45307655,transparent 50%),radial-gradient(ellipse at 88% 85%,#214b7040,transparent 50%),#090d19}
 .login-water{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;mask-image:radial-gradient(ellipse at center,#000 25%,#0009 75%,transparent 110%)}
+.login-water-static{background-image:linear-gradient(90deg,#8982c82e 1px,transparent 1px),linear-gradient(#8982c82e 1px,transparent 1px);background-size:48px 48px}
 .login-scene .login-form-wrap{padding:0;min-height:0;width:100%;max-width:420px;position:relative}
 .login-scene .login-form{width:100%;max-width:none;padding:36px;border:1px solid #b7a5f32e;border-radius:24px;background:linear-gradient(145deg,#181e30f2,#101625f7);box-shadow:0 24px 80px #0005,inset 0 1px 0 #ffffff0a;color:#f0f0fc;backdrop-filter:blur(18px)}
 .login-scene .login-form:before{content:none}
@@ -1499,3 +1500,60 @@ html.messages-workspace .main>.topbar{display:none!important}
  .chat-messages>.chat-message{max-width:var(--message-lane)}
  #app .su-chat #su-chat-log{padding-inline:max(16px,calc((100% - var(--message-lane))/2))}
 }
+
+/* ═══════════ Repair 18 · helper 2 (staff application) — appended live-layer corrections, 18 November 2026 ═══════════
+   Additive only: nothing above is changed. Issue IDs refer to the 18 November release audit. */
+/* F2 / A-01, A-02: the zone every typed date/time is read in, named next to the field */
+.live-zone-note{font-weight:400;color:var(--muted);margin-left:4px;white-space:normal}
+/* F5: current vs proposed agreement terms */
+.live-terms-compare{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px;min-width:0!important}
+.live-terms-compare th,.live-terms-compare td{white-space:normal!important;min-width:0!important;word-break:normal}
+.live-terms-compare thead th:first-child{width:30%}
+.live-terms-compare th,.live-terms-compare td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.live-terms-compare thead th{font-size:12px;color:var(--muted);font-weight:600}
+.live-terms-compare tbody th{font-weight:500;color:var(--muted)}
+.live-terms-compare tr.live-terms-changed td:last-child strong{color:var(--text)}
+.live-terms-compare tr.live-terms-changed td:last-child{background:rgba(var(--purple-rgb),.08)}
+/* N1: bell views and older pages */
+.live-bell-tabs{margin:0 0 12px;display:flex}
+.live-bell-tab-count{font-variant-numeric:tabular-nums}
+.live-bell-more{justify-content:center}
+/* A-06: a refused link is information, not a control */
+.live-link-restricted{cursor:default}
+/* A-08 / U3: Protocol Studio toolbar wraps on narrow screens; every action stays reachable */
+.ps-editor-tools{flex-wrap:wrap;row-gap:7px;min-width:0;max-width:100%}
+.ps-editor-tools>*{min-width:0;max-width:100%}
+/* U3: mobile catalogue — clipped header help is not a Tab stop; the same help is offered visibly above the cards */
+.live-mobile-help{display:flex;flex-wrap:wrap;gap:4px 16px;padding:0 16px 10px}
+.live-mobile-help .link-btn{min-height:32px}
+@media(min-width:701px){.live-mobile-help{display:none}}
+@media(max-width:700px){.mobile-records>table>thead .measure-info,.mobile-records>table>thead button{visibility:hidden}}
+/* U3: notification preference states never wrap one letter per line */
+.live-pref-toggle{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;min-width:max-content;flex:none}
+.live-pref-toggle>span{white-space:nowrap}
+/* U5: content fades in once when its data arrives (opacity only: fixed bars inside the page keep their position) */
+@keyframes live-reveal{from{opacity:0}to{opacity:1}}
+[data-live-page].live-reveal{animation:live-reveal 220ms var(--motion-ease,cubic-bezier(.2,.8,.2,1)) both}
+@media(prefers-reduced-motion:reduce){[data-live-page].live-reveal{animation:none}}
+/* Contrast (04 Staff interface review; ≥ 4.5:1 measured on the composited background, both themes) */
+.nav-label{color:#8190ab} /* the sidebar stays dark in both themes */
+.chat-top-unread,.live-bell-count{background:#c9283a}
+:root:not([data-theme=light]) a:not(.btn),:root:not([data-theme=light]) .link-btn{color:#a28cff}
+/* active settings tab: white on #8060ff measured 4.17:1 in the dark theme */
+:root:not([data-theme=light]) .settings-tabs button.active{background:#6845d9;border-color:#9c82ff}
+a.btn{color:inherit}
+/* the "Light" option carries data-theme=light, which re-scopes the light palette onto the button itself: in the dark
+   theme its inactive label was light-theme grey on a dark panel (2.71:1) */
+:root:not([data-theme=light]) .theme-switch button[data-theme=light]:not(.active){color:#8e9ab2}
+/* A-09: coarse pointers (touch) get ≥ 44 px targets for icon buttons, steppers, info and small buttons in the staff app.
+   Negative margins keep the visible layout compact where the design's control is smaller. */
+@media(pointer:coarse){
+ body:not(.su-public) .main .icon-btn,body:not(.su-public) .modal .icon-btn{min-width:44px;min-height:44px}
+ body:not(.su-public) .topbar .top-actions .icon-btn{position:relative}body:not(.su-public) .topbar .top-actions .icon-btn::after{content:'';position:absolute;inset:-4px -2px;min-width:44px;min-height:44px} /* review RB-05: design tile size kept; touch area 44 px, no overlap */
+ body:not(.su-public) .stepper button,body:not(.su-public) .sale-stepper button{min-width:44px;min-height:44px}
+ body:not(.su-public) .main .info-btn,body:not(.su-public) .modal .info-btn{position:relative}body:not(.su-public) .main .info-btn::after,body:not(.su-public) .modal .info-btn::after{content:'';position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+ body:not(.su-public) .main .btn.small,body:not(.su-public) .modal .btn.small,body:not(.su-public) .support-banner .btn{min-height:44px;min-width:44px}
+ body:not(.su-public) .theme-switch button{min-width:44px;min-height:44px}
+}
+/* Review 26 Nov (B26-04): a cancelled order's amount and units in the order register are struck through */
+.order-cancelled-amount{color:var(--muted);text-decoration:line-through}
